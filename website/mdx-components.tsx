@@ -1,33 +1,10 @@
 import type { MDXComponents } from "mdx/types";
 import { ReactNode } from "react";
-import Media from "@/components/Media";
-import RotatingWords from "@/components/RotatingWords";
-import { getPostMediaPath } from "@/lib/posts";
 
 export function useMDXComponents(
-  components: MDXComponents = {},
-  postSlug?: string
+  components: MDXComponents = {}
 ): MDXComponents {
-  const MediaWithSlug = (props: {
-    src: string;
-    width?: string | number;
-    height?: string | number;
-    alt?: string;
-    caption?: string;
-  }) => {
-    const resolvedSrc =
-      postSlug &&
-      !props.src.startsWith("http://") &&
-      !props.src.startsWith("https://") &&
-      !props.src.startsWith("/")
-        ? getPostMediaPath(postSlug, props.src)
-        : props.src;
-    return <Media {...props} src={resolvedSrc} />;
-  };
-
   return {
-    Media: MediaWithSlug,
-    RotatingWords,
     h1: ({ children }: { children?: ReactNode }) => (
       <h1 className="text-xl font-semibold mb-4 mt-8">{children}</h1>
     ),

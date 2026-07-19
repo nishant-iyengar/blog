@@ -9,11 +9,10 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
-export default async function WritingPage({ params }: PageProps) {
+export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -21,12 +20,12 @@ export default async function WritingPage({ params }: PageProps) {
     notFound();
   }
 
-  const components = useMDXComponents({}, post.slug);
+  const components = useMDXComponents({});
 
   return (
     <article>
       <Link
-        href="/writings"
+        href="/"
         className="text-sm text-[#999] hover:text-[#1a1a1a] transition-colors mb-8 inline-block"
       >
         &larr; back
@@ -34,9 +33,6 @@ export default async function WritingPage({ params }: PageProps) {
 
       <header className="mb-8">
         <h1 className="text-2xl font-semibold mb-2">{post.metadata.title}</h1>
-        {post.metadata.excerpt && (
-          <p className="text-[#999] text-sm mb-1">{post.metadata.excerpt}</p>
-        )}
         <time className="text-xs text-[#999]">
           {new Date(post.metadata.date).toLocaleDateString("en-US", {
             year: "numeric",
