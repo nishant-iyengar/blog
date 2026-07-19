@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
-import StillFlowingWater from "./StillFlowingWater";
 
 export default function Home() {
   const posts = getAllPosts();
 
   return (
-    <div>
-      <div className="mb-12">
-        <StillFlowingWater />
-      </div>
-      <ul className="divide-y divide-[#eee]">
+    <ul className="divide-y divide-[#eee]">
       {posts.map((post) => (
         <li key={post.slug}>
           <Link
@@ -30,7 +25,6 @@ export default function Home() {
           </Link>
         </li>
       ))}
-      </ul>
-    </div>
+    </ul>
   );
 }
