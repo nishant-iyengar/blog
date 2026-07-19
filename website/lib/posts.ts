@@ -1,17 +1,18 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { IsoDate, Slug, toIsoDate, toSlug } from './brand';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
 
 export interface PostMetadata {
-  slug: string;
+  slug: Slug;
   title: string;
-  date: string;
+  date: IsoDate;
 }
 
 export interface Post {
-  slug: string;
+  slug: Slug;
   metadata: PostMetadata;
   content: string;
 }
@@ -28,11 +29,11 @@ function readString(
 function readPost(fileName: string): Post {
   const fullPath = path.join(postsDirectory, fileName);
   const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
-  const slug = readString(data, 'slug', fileName.replace(/\.mdx$/, ''));
+  const slug = toSlug(readString(data, 'slug', fileName.replace(/\.mdx$/, '')));
   const metadata: PostMetadata = {
     slug,
     title: readString(data, 'title', slug),
-    date: readString(data, 'date', ''),
+    date: toIsoDate(readString(data, 'date', '')),
   };
   return { slug, metadata, content };
 }
