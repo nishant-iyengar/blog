@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { ReactNode } from "react";
 
-export function useMDXComponents(
+export function getMdxComponents(
   components: MDXComponents = {}
 ): MDXComponents {
   return {

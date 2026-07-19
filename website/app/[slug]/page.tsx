@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/posts";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { useMDXComponents } from "@/mdx-components";
+import { getMdxComponents } from "@/mdx-components";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -20,7 +20,7 @@ export default async function ArticlePage({ params }: PageProps) {
     notFound();
   }
 
-  const components = useMDXComponents({});
+  const components = getMdxComponents();
 
   return (
     <article>

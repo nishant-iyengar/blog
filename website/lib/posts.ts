@@ -16,11 +16,25 @@ export interface Post {
   content: string;
 }
 
+function readString(
+  frontmatter: Record<string, unknown>,
+  key: string,
+  fallback: string
+): string {
+  const value = frontmatter[key];
+  return typeof value === 'string' && value.trim().length > 0 ? value : fallback;
+}
+
 function readPost(fileName: string): Post {
   const fullPath = path.join(postsDirectory, fileName);
   const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
-  const slug = (data.slug as string) || fileName.replace(/\.mdx$/, '');
-  return { slug, metadata: { ...(data as PostMetadata), slug }, content };
+  const slug = readString(data, 'slug', fileName.replace(/\.mdx$/, ''));
+  const metadata: PostMetadata = {
+    slug,
+    title: readString(data, 'title', slug),
+    date: readString(data, 'date', ''),
+  };
+  return { slug, metadata, content };
 }
 
 export function getAllPosts(): Post[] {
